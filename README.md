@@ -178,20 +178,20 @@ key user journeys.
 
 ## Baseline profiles
 
-The baseline profile for this app is located at [`app/src/main/baseline-prof.txt`](app/src/main/baseline-prof.txt).
-It contains rules that enable AOT compilation of the critical user path taken during app launch.
+Baseline profiles contain rules that enable AOT compilation of critical user paths during app launch.
+The `app` module consumes the generators through its `baselineProfile(projects.benchmarks)` dependency;
+there is no checked-in `app/src/main/baseline-prof.txt` file in the current project layout.
 For more information on baseline profiles, read [this document](https://developer.android.com/studio/profile/baselineprofiles).
 
 > [!NOTE]
-> The baseline profile needs to be re-generated for release builds that touch code which changes app startup.
+> Re-run the generators when changing startup code or critical user journeys to verify the release profile.
 
 To generate a baseline profile, run one of the `*BaselineProfile` generators in
 [`benchmarks/src/main/kotlin/com/google/samples/apps/nowinandroid/baselineprofile`](benchmarks/src/main/kotlin/com/google/samples/apps/nowinandroid/baselineprofile)
 on the configured `pixel6Api33` Gradle managed device, or adjust the device configuration in
 [`benchmarks/build.gradle.kts`](benchmarks/build.gradle.kts) for a connected device. The Baseline
-Profile Gradle plugin produces the generated profile output. When updating the checked-in profile,
-copy the generated rules to [`app/src/main/baseline-prof.txt`](app/src/main/baseline-prof.txt).
-See the [baseline profile generation guide](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile)
+Profile Gradle plugin produces and packages the generated profile output. See the
+[baseline profile generation guide](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile)
 for the current Gradle tasks and output locations.
 
 ## Compose compiler metrics
