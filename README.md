@@ -62,8 +62,8 @@ description of the modularization strategy used in
 
 The app contains the usual `debug` and `release` build variants. 
 
-In addition, the `benchmark` variant of `app` is used to test startup performance and generate a
-baseline profile (see below for more information).
+In addition, the `benchmarks` module contains macrobenchmark tests and baseline profile generators
+(see below for more information).
 
 `app-nia-catalog` is a standalone app that displays the list of components that are stylized for
 **Now in Android**.
@@ -173,7 +173,8 @@ Find out more about the [UI architecture here](docs/ArchitectureLearningJourney.
 ## Benchmarks
 
 Find all tests written using [`Macrobenchmark`](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview)
-in the `benchmarks` module. This module also contains the test to generate the Baseline profile.
+in the `benchmarks` module. The `baselineprofile` package also contains generators for startup and
+key user journeys.
 
 ## Baseline profiles
 
@@ -184,9 +185,14 @@ For more information on baseline profiles, read [this document](https://develope
 > [!NOTE]
 > The baseline profile needs to be re-generated for release builds that touch code which changes app startup.
 
-To generate the baseline profile, select the `benchmark` build variant and run the
-`BaselineProfileGenerator` benchmark test on an AOSP Android Emulator.
-Then copy the resulting baseline profile from the emulator to [`app/src/main/baseline-prof.txt`](app/src/main/baseline-prof.txt).
+To generate a baseline profile, run one of the `*BaselineProfile` generators in
+[`benchmarks/src/main/kotlin/com/google/samples/apps/nowinandroid/baselineprofile`](benchmarks/src/main/kotlin/com/google/samples/apps/nowinandroid/baselineprofile)
+on the configured `pixel6Api33` Gradle managed device, or adjust the device configuration in
+[`benchmarks/build.gradle.kts`](benchmarks/build.gradle.kts) for a connected device. The Baseline
+Profile Gradle plugin produces the generated profile output. When updating the checked-in profile,
+copy the generated rules to [`app/src/main/baseline-prof.txt`](app/src/main/baseline-prof.txt).
+See the [baseline profile generation guide](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile)
+for the current Gradle tasks and output locations.
 
 ## Compose compiler metrics
 
