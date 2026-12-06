@@ -177,16 +177,28 @@ in the `benchmarks` module. This module also contains the test to generate the B
 
 ## Baseline profiles
 
-The baseline profile for this app is located at [`app/src/main/baseline-prof.txt`](app/src/main/baseline-prof.txt).
-It contains rules that enable AOT compilation of the critical user path taken during app launch.
+The baseline profile contains rules that enable AOT compilation of the critical user path taken during app launch.
 For more information on baseline profiles, read [this document](https://developer.android.com/studio/profile/baselineprofiles).
+The profile generators are in the `benchmarks` module and are connected to the app through the
+`baselineProfile(projects.benchmarks)` dependency; there is no manually maintained
+`app/src/main/baseline-prof.txt` file.
 
 > [!NOTE]
 > The baseline profile needs to be re-generated for release builds that touch code which changes app startup.
 
-To generate the baseline profile, select the `benchmark` build variant and run the
-`BaselineProfileGenerator` benchmark test on an AOSP Android Emulator.
-Then copy the resulting baseline profile from the emulator to [`app/src/main/baseline-prof.txt`](app/src/main/baseline-prof.txt).
+The `benchmarks` module configures the `pixel6Api33` Gradle-managed device. To generate the profile
+while building the demo release variant, prepare the managed device and run the release build with
+the `BaselineProfile` test rule enabled:
+
+```bash
+./gradlew :benchmarks:pixel6Api33Setup
+./gradlew :app:assembleDemoRelease \
+    -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile
+```
+
+This is the same generation path used by the release workflow. The startup, For You, bookmarks,
+and interests profile generators are then executed by the build; no manual copy from the emulator
+is required.
 
 ## Compose compiler metrics
 
